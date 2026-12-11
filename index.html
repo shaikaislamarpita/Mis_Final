@@ -10,10 +10,24 @@
 
     <header>
         <h1>MealDB Search</h1>
-        <p>Search Your Favourite Meals</p>
+        <p>Find Your Favourite Meals</p>
     </header>
 
     <div id="searchArea">
+
+        <h2>Search Meals</h2>
+
+        Enter Meal/Food Title:
+        <br>
+        <input id="searchBox" type="text" placeholder="Enter meal name">
+        <br><br>
+
+        How many results do you want?
+        <br>
+        <input id="resultCount" type="number" min="1" value="5">
+        <br><br>
+
+        <button onclick="connect()">Search Meals</button>
 
     </div>
 
@@ -22,7 +36,7 @@
     </div>
 
     <footer>
-        <p>MealDB Search Project</p>
+        <p>MealDB Search | MIS 455 Practical Exam</p>
     </footer>
 
     <script src="script.js"></script>
