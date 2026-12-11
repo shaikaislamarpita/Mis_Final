@@ -1,44 +1,93 @@
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MealDB Search</title>
+    <title>MealDB - Discover Delicious Meals</title>
+
+    <!-- Bootstrap CSS: Provides ready-made styling classes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS: Applies our own design after Bootstrap -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>MealDB Search</h1>
-        <p>Find Your Favourite Meals</p>
+    <!-- Header -->
+    <header class="bg-dark text-white py-3">
+        <div class="container">
+            <h2 class="mb-0">MealDB</h2>
+            <p class="mb-0 text-secondary">Discover Delicious Meals Around the World</p>
+        </div>
     </header>
 
-    <div id="searchArea">
+    <!-- Search Section -->
+    <div class="container my-5">
 
-        <h2>Search Meals</h2>
+        <!-- Bootstrap card: Creates a white box with spacing and shadow -->
+        <div id="searchArea" class="card shadow p-4 mx-auto">
 
-        Enter Meal/Food Title:
-        <br>
-        <input id="searchBox" type="text" placeholder="Enter meal name">
-        <br><br>
+            <h2 class="text-center mb-2">Find Your Favourite Meal</h2>
 
-        How many results do you want?
-        <br>
-        <input id="resultCount" type="number" min="1" value="5">
-        <br><br>
+            <p class="text-center text-secondary">
+                Search thousands of recipes and explore new dishes.
+            </p>
 
-        <button onclick="connect()">Search Meals</button>
+            <label class="form-label mt-3">Enter Meal/Food Title:</label>
+
+            <!-- Bootstrap form-control: Styles the input field -->
+            <input
+                id="searchBox"
+                type="text"
+                class="form-control"
+                placeholder="Example: Chicken, Beef, Pasta"
+            >
+
+            <label class="form-label mt-3">How many results do you want?</label>
+
+            <input
+                id="resultCount"
+                type="number"
+                class="form-control"
+                min="1"
+                step="1"
+                value="5"
+            >
+
+            <!-- Bootstrap button classes: Creates a styled orange button -->
+            <button onclick="connect()" class="btn btn-warning mt-4 w-100">
+                Search Meals
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Meal Results -->
+    <div class="container mb-5 meal-container">
+
+        <!-- Bootstrap row: Arranges meal cards in a responsive grid -->
+        <div id="displayArea" class="row g-4">
+        </div>
 
     </div>
 
-    <div id="displayArea">
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <h5>MealDB</h5>
 
-    </div>
+        <p class="mb-0 text-secondary">Discover. Cook. Enjoy.</p>
 
-    <footer>
-        <p>MealDB Search | MIS 455 Practical Exam</p>
+        <small class="text-secondary">
+            MIS 455 Practical Project | Powered by TheMealDB API
+        </small>
     </footer>
 
     <script src="script.js"></script>
+
+    <!-- Bootstrap JavaScript: Supports Bootstrap interactive components -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

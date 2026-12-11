@@ -1,9 +1,10 @@
 
 var allMeals = [];
 
+// Search Meals
 function connect() {
 
-    var searchTerm = document.getElementById("searchBox").value;
+    var searchTerm = document.getElementById("searchBox").value.trim();
     var resultCount = document.getElementById("resultCount").value;
 
     var oldContent = document.getElementById("displayArea");
@@ -14,12 +15,12 @@ function connect() {
         return;
     }
 
-    if (resultCount == "" || Number(resultCount) < 1) {
-        alert("Please enter a valid number of results!");
+    if (resultCount == "" || Number(resultCount) < 1 || !Number.isInteger(Number(resultCount))) {
+        alert("Please enter a valid whole number of results!");
         return;
     }
 
-    var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`;
+    var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm)}`;
 
     fetch(url)
     .then(res => res.json())
@@ -42,6 +43,7 @@ function connect() {
 }
 
 
+// Display Selected Number of Meals
 function display(data, resultCount) {
 
     var oldContent = document.getElementById("displayArea");
@@ -53,31 +55,44 @@ function display(data, resultCount) {
 
         var newDiv = document.createElement("div");
 
-        newDiv.classList.add("innerStyle");
+        // Bootstrap grid: 2 cards on medium screens and 3 on large screens
+        newDiv.classList.add("col-md-6", "col-lg-4");
 
         newDiv.innerHTML = `
-            <h3>${data.meals[i].strMeal}</h3>
+            <div class="innerStyle">
 
-            Meal ID: ${data.meals[i].idMeal}
-            <br><br>
+                <h3>${data.meals[i].strMeal}</h3>
 
-            Meal Title: <b>${data.meals[i].strMeal}</b>
-            <br><br>
+                <div class="mealInfo">
+                    <p>Meal ID: ${data.meals[i].idMeal}</p>
+                    <p>Meal Title: <b>${data.meals[i].strMeal}</b></p>
+                </div>
 
-            <img src="${data.meals[i].strMealThumb}">
-            <br><br>
+                <img src="${data.meals[i].strMealThumb}" alt="${data.meals[i].strMeal}">
 
-            <b>Cooking Instructions:</b>
-            <p>${data.meals[i].strInstructions}</p>
+                <br>
+
+                <b>Cooking Instructions:</b>
+
+                <p>${data.meals[i].strInstructions}</p>
+
+            </div>
         `;
 
         oldContent.appendChild(newDiv);
 
     }
 
+    // Show All button appears when more meals are available
     if (data.meals.length > limit) {
 
+        var buttonDiv = document.createElement("div");
+        buttonDiv.classList.add("col-12", "text-center");
+
         var showButton = document.createElement("button");
+
+        // Bootstrap button styling
+        showButton.classList.add("btn", "btn-warning", "mt-3");
 
         showButton.textContent = "SHOW ALL";
 
@@ -85,13 +100,15 @@ function display(data, resultCount) {
             displayAll();
         };
 
-        oldContent.appendChild(showButton);
+        buttonDiv.appendChild(showButton);
+        oldContent.appendChild(buttonDiv);
 
     }
 
 }
 
 
+// Display All Meals
 function displayAll() {
 
     var oldContent = document.getElementById("displayArea");
@@ -101,22 +118,28 @@ function displayAll() {
 
         var newDiv = document.createElement("div");
 
-        newDiv.classList.add("innerStyle");
+        // Bootstrap grid: Responsive meal card layout
+        newDiv.classList.add("col-md-6", "col-lg-4");
 
         newDiv.innerHTML = `
-            <h3>${allMeals[i].strMeal}</h3>
+            <div class="innerStyle">
 
-            Meal ID: ${allMeals[i].idMeal}
-            <br><br>
+                <h3>${allMeals[i].strMeal}</h3>
 
-            Meal Title: <b>${allMeals[i].strMeal}</b>
-            <br><br>
+                <div class="mealInfo">
+                    <p>Meal ID: ${allMeals[i].idMeal}</p>
+                    <p>Meal Title: <b>${allMeals[i].strMeal}</b></p>
+                </div>
 
-            <img src="${allMeals[i].strMealThumb}">
-            <br><br>
+                <img src="${allMeals[i].strMealThumb}" alt="${allMeals[i].strMeal}">
 
-            <b>Cooking Instructions:</b>
-            <p>${allMeals[i].strInstructions}</p>
+                <br>
+
+                <b>Cooking Instructions:</b>
+
+                <p>${allMeals[i].strInstructions}</p>
+
+            </div>
         `;
 
         oldContent.appendChild(newDiv);
