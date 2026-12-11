@@ -9,6 +9,16 @@ function connect() {
     var oldContent = document.getElementById("displayArea");
     oldContent.textContent = "";
 
+    if (searchTerm == "") {
+        alert("Please enter a meal name!");
+        return;
+    }
+
+    if (resultCount == "" || Number(resultCount) < 1) {
+        alert("Please enter a valid number of results!");
+        return;
+    }
+
     var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchTerm}`;
 
     fetch(url)
@@ -24,7 +34,11 @@ function connect() {
             display(data, resultCount);
         }
 
+    })
+    .catch(error => {
+        oldContent.textContent = "Something went wrong!";
     });
+
 }
 
 
@@ -34,10 +48,6 @@ function display(data, resultCount) {
     oldContent.textContent = "";
 
     var limit = Number(resultCount);
-
-    if (limit < 1) {
-        limit = 1;
-    }
 
     for (var i = 0; i < limit && i < data.meals.length; i++) {
 
